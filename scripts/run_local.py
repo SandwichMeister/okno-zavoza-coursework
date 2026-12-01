@@ -1,4 +1,4 @@
-"""Run the working ZXC checkout with automatic refresh and an optional browser."""
+"""Run the dashboard in the current checkout and optionally open a browser."""
 import argparse
 import importlib.util
 import os
@@ -21,14 +21,10 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error('Port must be between 1 and 65535')
-    branch = subprocess.check_output(['git', '-C', str(ROOT), 'branch', '--show-current'], text=True).strip()
-    if branch.lower() != 'zxc':
-        parser.error(f'Expected ZXC, found {branch!r}. Switch your checkout to ZXC first.')
     if importlib.util.find_spec('streamlit') is None:
         parser.error(f'Streamlit is missing. Install requirements.txt using this Python: {sys.executable}')
-    commit = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', '--short', 'HEAD'], text=True).strip()
     url = f'http://localhost:{args.port}'
-    print(f'Local preview: {branch} / {commit}\n{url}\nEdits reload automatically. Stop: Ctrl+C.', flush=True)
+    print(f'Local dashboard: {url}\nEdits reload automatically. Stop: Ctrl+C.', flush=True)
     env = {**os.environ, 'OKNO_LOCAL_PREVIEW': '1', 'PYTHONUNBUFFERED': '1'}
     command = [sys.executable, '-m', 'streamlit', 'run', str(ROOT/'app/dashboard.py'),
                '--server.address', args.host, '--server.port', str(args.port),

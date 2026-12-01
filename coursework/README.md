@@ -4,16 +4,20 @@
 
 ## Запуск
 
-Базовый коммит проверенного сценария — `ca89076`. Для защиты предусмотрен локальный запуск. В рабочей папке репозитория запустите команды:
+Дашборд запускается локально из ветки `main`. Для запуска нужен Python 3.12. На Windows дважды щёлкните `start-local.cmd`. Скрипт установит зависимости в виртуальное окружение и откроет дашборд.
+
+На macOS и Linux выполните команды из корня репозитория.
 
 ```bash
-python -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m streamlit run app/dashboard.py
 ```
 
-В Windows вместо `source` используйте `.venv\Scripts\activate` в cmd или запустите `start-local.cmd`. Модели и данные включены в репозиторий. Для показа используйте опубликованные архивные файлы. Подготовка данных и переобучение описаны в корневом README.
+Модели и данные для показа включены в репозиторий. Для первого запуска нужен интернет, чтобы установить зависимости. Подготовка данных и переобучение описаны в [корневом README](../README.md).
+
+В отчёте и презентации `ca89076` обозначает ревизию, на которой первоначально проверили расчёт. Ей соответствует `db6fcbd` в этой копии. Для защиты запускайте текущую ветку `main`.
 
 ## Основной сценарий
 
@@ -37,6 +41,8 @@ python -m streamlit run app/dashboard.py
 Хакатонная документация указывает Claude Code, ChatGPT и Codex. При подготовке курсовых материалов Codex последовательно выполнял роли проверяющего и автора: применил [собственный SKILL.md](SKILL.md), собрал [таблицу сверки](evidence_check.md), затем использовал результаты в презентации и отчёте. Это две роли в одном диалоге.
 
 При проверке приложения использован [DeepWiki MCP](https://mcp.deepwiki.com/mcp). `ask_wiki_question` для `streamlit/streamlit` подтвердил, что новый сеанс сбрасывает значения полей. Ответ сверили с [документацией Streamlit](https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state#caveats-and-limitations) и проверкой AppTest. [Журнал вызова](A2_deepwiki.png), [запрос и ответ](deepwiki_receipt.json).
+
+![Журнал вызова DeepWiki MCP и результат](A2_deepwiki.png)
 
 Для учебной проверки использован [Microsoft Learn MCP](https://learn.microsoft.com/api/mcp). `microsoft_docs_search` нашёл материал о Git, `microsoft_docs_fetch` открыл страницу. Вызовы выполнены отдельно при подготовке курсовой. Логистика от этого сервера не зависит. [Скриншот журнала](A2_mcp.png) и [параметры вызовов](mcp_receipt.json).
 
