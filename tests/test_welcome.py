@@ -1,9 +1,8 @@
-"""Проверки первого экрана, скачивания PDF и переходов в реальный дашборд.
+"""Проверки первого экрана, скачивания отчёта и переходов в реальный дашборд.
 
 Запуск: python -m unittest discover -s tests -v
 """
 
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,10 +17,9 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.welcome import PROJECT_PDF
+from app.welcome import COURSEWORK_REPORT
 
 DASHBOARD = ROOT / "app" / "dashboard.py"
-UPLOADED_PDF_SHA256 = "5096e22f179e33731a4a4eddef9bc538c662cd8a97e358139f7750f3aa71ffb2"  # полное описание v6: сверенные цифры и интеграция ZXC
 DASHBOARD_TABS = ["Карта путей", "Карточка пути", "Сквозной коридор (А3)", "Риски и рекомендации",
                   "Планировщик", "До / после", "О данных"]
 
@@ -46,18 +44,16 @@ class WelcomeTests(unittest.TestCase):
         self.assertEqual(len(app.download_button), 1)
         data_version.assert_not_called()
 
-    def test_download_serves_the_original_uploaded_pdf(self):
+    def test_download_serves_the_coursework_report(self):
         storage = MemoryMediaFileStorage("/mock/media")
         with patch("streamlit.testing.v1.app_test.MemoryMediaFileStorage", return_value=storage):
             app = self.new_app()
         self.assert_welcome(app)
         download = app.download_button(key="download_project")
         media = storage.get_file(Path(download.proto.url).name)
-        self.assertEqual(media.mimetype, "application/pdf")
-        self.assertEqual(media.filename, "okno-zavoza-project.pdf")
-        self.assertTrue(media.content.startswith(b"%PDF-"))
-        self.assertEqual(hashlib.sha256(media.content).hexdigest(), UPLOADED_PDF_SHA256)
-        self.assertEqual(media.content, PROJECT_PDF.read_bytes())
+        self.assertEqual(media.mimetype, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+        self.assertEqual(media.filename, "Okno_zavoza_report.docx")
+        self.assertEqual(media.content, COURSEWORK_REPORT.read_bytes())
         self.assertTrue(download.proto.ignore_rerun)
 
     def test_download_keeps_the_welcome_screen(self):
@@ -91,11 +87,14 @@ class WelcomeTests(unittest.TestCase):
 
     def test_missing_document_does_not_block_dashboard_entry(self):
         with tempfile.TemporaryDirectory() as directory:
-            with patch("app.welcome.PROJECT_PDF", Path(directory) / "missing.pdf"):
+            with patch("app.welcome.COURSEWORK_REPORT", Path(directory) / "missing.docx"):
                 app = self.new_app()
         self.assert_welcome(app)
         self.assertEqual(len(app.download_button), 0)
         self.assertEqual(len(app.warning), 1)
+        app.button(key="open_dashboard").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual([tab.label for tab in app.tabs], DASHBOARD_TABS)
 
     def test_document_path_is_independent_of_working_directory(self):
         previous_directory = Path.cwd()

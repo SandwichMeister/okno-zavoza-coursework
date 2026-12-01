@@ -4,7 +4,7 @@ from pathlib import Path
 
 import streamlit as st
 
-PROJECT_PDF = Path(__file__).resolve().parent / "assets" / "project.pdf"
+COURSEWORK_REPORT = Path(__file__).resolve().parents[1] / "coursework" / "Okno_zavoza_report.docx"
 LOGO_PNG = Path(__file__).resolve().parent / "assets" / "logo.png"
 
 _STYLES = """
@@ -145,15 +145,15 @@ def render_welcome():
                 )
             with document:
                 try:
-                    pdf = PROJECT_PDF.read_bytes()
+                    report = COURSEWORK_REPORT.read_bytes()
                 except OSError:
-                    st.warning("Описание проекта временно недоступно для скачивания.")
+                    st.warning("Отчёт по курсовой временно недоступен для скачивания.")
                 else:
                     st.download_button(
-                        "Скачать описание проекта (PDF)",
-                        data=pdf,
-                        file_name="okno-zavoza-project.pdf",
-                        mime="application/pdf",
+                        "Скачать отчёт по курсовой (DOCX)",
+                        data=report,
+                        file_name=COURSEWORK_REPORT.name,
+                        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                         key="download_project",
                         icon=":material/download:",
                         on_click="ignore",
@@ -161,7 +161,7 @@ def render_welcome():
                     )
 
         st.caption("В дашборде — карта сезонных путей, прогнозы, риски проезда и экспериментальный прогноз паводков. "
-                   "В PDF — подробное описание проекта, методика и результаты.")
+                   "В отчёте — сценарий работы, методика и результаты проверки.")
         st.divider()
 
         data, forecast, plan = st.columns(3, gap="large")

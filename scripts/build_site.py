@@ -185,7 +185,6 @@ a{{color:var(--accent)}} ul{{padding-left:20px;margin:6px 0}}
 </div>
 </div>
 <div class="actions">{dash}
-<a class="btn ghost" href="project.pdf">Документ проекта (PDF)</a>
 <a class="btn ghost" href="{REPO_URL}">Код и данные</a></div>
 </header>
 <div class="kpis">{kpi_html}</div>
