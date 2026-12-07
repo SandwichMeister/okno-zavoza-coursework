@@ -2,8 +2,8 @@
   "kind": "satellite",
   "pid": "lena_yakutsk",
   "state": "ok",
-  "checked_at": "2026-12-06T12:30:06.732569+00:00",
-  "last_success_at": "2026-12-06T12:30:06.732569+00:00",
+  "checked_at": "2026-12-07T12:30:01.895094+00:00",
+  "last_success_at": "2026-12-07T12:30:01.895094+00:00",
   "result": {
     "state": "ok",
     "acquired_at": "2026-11-23T02:50:21.024000Z",
