@@ -2,12 +2,12 @@
   "kind": "levels",
   "pid": "lena_yakutsk",
   "state": "ok",
-  "checked_at": "2026-12-13T17:30:08.701460+00:00",
-  "last_success_at": "2026-12-13T17:30:08.701460+00:00",
+  "checked_at": "2026-12-14T19:23:44.627511+00:00",
+  "last_success_at": "2026-12-14T19:23:44.627511+00:00",
   "result": {
     "state": "ok",
-    "records": 63,
-    "observed_at": "2026-12-10T23:00:00+00:00",
-    "version": "eed05b20d8a291239be50b91ca6b7a0d9b3816fb68436b0768cf4fea0490e39a"
+    "records": 64,
+    "observed_at": "2026-12-13T23:00:00+00:00",
+    "version": "277f92ef46e0160c7354858450ba1c5dca969099d3da3b2ea7e442bb3ff029c0"
   }
 }
