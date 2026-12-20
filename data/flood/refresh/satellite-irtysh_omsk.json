@@ -2,7 +2,7 @@
   "kind": "satellite",
   "pid": "irtysh_omsk",
   "state": "error",
-  "checked_at": "2026-12-19T09:40:09.574160+00:00",
+  "checked_at": "2026-12-20T10:20:53.176991+00:00",
   "last_success_at": "2026-12-13T17:43:32.029476+00:00",
   "result": {
     "state": "ok",
