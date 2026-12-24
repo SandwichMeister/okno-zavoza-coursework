@@ -2,14 +2,14 @@
   "kind": "glofas",
   "pid": "tobol_kurgan",
   "state": "ok",
-  "checked_at": "2026-12-23T10:01:49.886945+00:00",
-  "last_success_at": "2026-12-23T10:01:49.886945+00:00",
+  "checked_at": "2026-12-24T10:50:34.868723+00:00",
+  "last_success_at": "2026-12-24T10:50:34.868723+00:00",
   "result": {
     "state": "ok",
-    "fetched_at": "2026-12-23T10:01:49.878775+00:00",
-    "start": "2026-12-24",
-    "end": "2026-12-30",
+    "fetched_at": "2026-12-24T10:50:34.861480+00:00",
+    "start": "2026-12-25",
+    "end": "2026-12-31",
     "members": 50,
-    "version": "b21957a01ffbc587011b01984969c913911482f8476b53a755ea2dfbc9de0fe3"
+    "version": "deedf64fb041243dc7c936d567a865ab6a2545713b3a18df047bfa1a5c107e01"
   }
 }
